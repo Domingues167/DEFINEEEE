@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -14,21 +14,17 @@
     <!-- ===== TOP BAR ===== -->
     <div class="top-bar" id="top-bar">
         <div class="top-bar-inner">
-            <a href="tel:05400000000" class="top-bar-item">
-                <i class="fas fa-phone-alt"></i>
-                <span>(54) 0000-0000</span>
+            <a href="https://wa.me/5581988670048?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es" target="_blank" class="top-bar-item">
+                <i class="fab fa-whatsapp"></i>
+                <span>(81) 98867-0048</span>
             </a>
-            <a href="tel:05499000000" class="top-bar-item">
-                <i class="fas fa-mobile-alt"></i>
-                <span>(54) 99000-0000</span>
-            </a>
-            <a href="mailto:contato@defineemborrachados.com.br" class="top-bar-item">
+            <a href="mailto:comercial@definedesign.com.br" class="top-bar-item">
                 <i class="far fa-envelope"></i>
-                <span>contato@defineemborrachados.com.br</span>
+                <span>comercial@definedesign.com.br</span>
             </a>
-            <a href="https://maps.google.com" target="_blank" class="top-bar-item">
+            <a href="https://maps.google.com/?q=Rua+Guapirama,+163.+Barra+de+Jangada+/+Jaboatão+dos+Guararapes+-+PE" target="_blank" class="top-bar-item">
                 <i class="fas fa-map-marker-alt"></i>
-                <span>Rua Exemplo, 1000 – Bairro, Cidade – UF</span>
+                <span>Rua Guapirama, 163. Barra de Jangada / Jaboatão dos Guararapes - PE</span>
             </a>
         </div>
     </div>
@@ -47,6 +43,8 @@
             <nav class="nav-desktop" id="nav-desktop">
                 <ul class="nav-list">
                     <li><a href="sobre.html" class="nav-link">Sobre Nós</a></li>
+                    <li><a href="segmentos.html" class="nav-link">Canais de Atuação</a></li>
+                    <li><a href="collab.html" class="nav-link">Collab</a></li>
                     <li><a href="index.html#solucoes"      class="nav-link">Soluções</a></li>
                     <li><a href="index.html#catalogos"     class="nav-link">Catálogos</a></li>
                     <li><a href="trabalhe-conosco.html" class="nav-link active">Trabalhe Conosco</a></li>
@@ -69,18 +67,19 @@
                 <nav>
                     <ul class="mobile-nav-list">
                         <li><a href="sobre.html" class="mobile-nav-link">Sobre Nós</a></li>
+                        <li><a href="segmentos.html" class="mobile-nav-link">Canais de Atuação</a></li>
+                        <li><a href="collab.html" class="mobile-nav-link">Collab</a></li>
                         <li><a href="index.html#solucoes"      class="mobile-nav-link">Soluções</a></li>
                         <li><a href="index.html#catalogos"     class="mobile-nav-link">Catálogos</a></li>
                         <li><a href="trabalhe-conosco.html" class="mobile-nav-link">Trabalhe Conosco</a></li>
                     </ul>
                 </nav>
-                <a href="https://wa.me/5500000000000" target="_blank" class="btn-mobile-cta">
+                <a href="https://wa.me/5581988670048?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es" target="_blank" class="btn-mobile-cta">
                     <i class="fab fa-whatsapp"></i> Solicitar Orçamento
                 </a>
                 <div class="mobile-contact-list">
-                    <a href="tel:05400000000"><i class="fas fa-phone-alt"></i> (54) 0000-0000</a>
-                    <a href="tel:05499000000"><i class="fas fa-mobile-alt"></i> (54) 99000-0000</a>
-                    <a href="mailto:contato@defineemborrachados.com.br"><i class="far fa-envelope"></i> contato@defineemborrachados.com.br</a>
+                    <a href="https://wa.me/5581988670048?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es" target="_blank"><i class="fab fa-whatsapp"></i> (81) 98867-0048</a>
+                    <a href="mailto:comercial@definedesign.com.br"><i class="far fa-envelope"></i> comercial@definedesign.com.br</a>
                 </div>
                 <div class="mobile-social">
                     <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
@@ -102,37 +101,49 @@
             </div>
             
             <div class="careers-form-wrap">
-                <form class="careers-form" action="#" method="POST" enctype="multipart/form-data">
-                    <div class="form-group">
-                        <label for="nome">Nome Completo *</label>
-                        <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+                <form class="careers-form" id="careers-form" onsubmit="enviarParaWhatsApp(event)">
+                    <div class="form-row">
+                        <div class="form-group" style="width: 100%; margin-bottom: 20px;">
+                            <label for="motivo">Tipo de Contato *</label>
+                            <select id="motivo" name="motivo" required>
+                                <option value="Trabalhe Conosco">Trabalhe Conosco</option>
+                                <option value="Seja um Representante">Seja um Representante</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nome">Nome Completo *</label>
+                            <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-mail *</label>
+                            <input type="email" id="email" name="email" placeholder="seu.email@exemplo.com" required>
+                        </div>
                     </div>
                     
-                    <div class="form-group">
-                        <label for="email">E-mail *</label>
-                        <input type="email" id="email" name="email" placeholder="seu.email@exemplo.com" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="telefone">Telefone / WhatsApp *</label>
-                        <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="area">Área de Interesse *</label>
-                        <select id="area" name="area" required>
-                            <option value="" disabled selected>Selecione uma área...</option>
-                            <option value="producao">Produção / Operacional</option>
-                            <option value="vendas">Vendas / Comercial</option>
-                            <option value="design">Design / Criação</option>
-                            <option value="adm">Administrativo / Financeiro</option>
-                            <option value="outra">Outra</option>
-                        </select>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="telefone">Telefone / WhatsApp *</label>
+                            <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="area">Área de Interesse *</label>
+                            <select id="area" name="area" required>
+                                <option value="" disabled selected>Selecione uma área...</option>
+                                <option value="producao">Produção / Operacional</option>
+                                <option value="vendas">Vendas / Comercial</option>
+                                <option value="design">Design / Criação</option>
+                                <option value="adm">Administrativo / Financeiro</option>
+                                <option value="representante">Representante</option>
+                                <option value="outra">Outra</option>
+                            </select>
+                        </div>
                     </div>
 
                     <div class="form-group">
                         <label for="mensagem">Por que deseja trabalhar conosco?</label>
-                        <textarea id="mensagem" name="mensagem" rows="4" placeholder="Conte um pouco sobre você e seus objetivos..."></textarea>
+                        <textarea id="mensagem" name="mensagem" rows="3" placeholder="Conte um pouco sobre você e seus objetivos..."></textarea>
                     </div>
 
                     <div class="form-group file-group">
@@ -184,6 +195,8 @@
                     <h4 class="footer-col-title">Institucional</h4>
                     <ul class="footer-links">
                         <li><a href="sobre.html">Quem Somos</a></li>
+                        <li><a href="segmentos.html">Canais de Atuação</a></li>
+                        <li><a href="collab.html">Collab</a></li>
                         <li><a href="index.html#solucoes">Soluções</a></li>
                         <li><a href="index.html#catalogos">Catálogos</a></li>
                         <li><a href="trabalhe-conosco.html">Trabalhe Conosco</a></li>
@@ -196,28 +209,18 @@
                     <h4 class="footer-col-title">Contatos</h4>
                     <ul class="footer-contact-list">
                         <li>
-                            <i class="fas fa-phone-alt"></i>
-                            <a href="tel:05400000000">(54) 0000-0000</a>
-                        </li>
-                        <li>
-                            <i class="fas fa-mobile-alt"></i>
-                            <a href="tel:05499000000">(54) 99000-0000</a>
+                            <i class="fab fa-whatsapp"></i>
+                            <a href="https://wa.me/5581988670048?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es">(81) 98867-0048</a>
                         </li>
                         <li>
                             <i class="far fa-envelope"></i>
-                            <a href="mailto:contato@defineemborrachados.com.br">contato@defineemborrachados.com.br</a>
+                            <a href="mailto:comercial@definedesign.com.br">comercial@definedesign.com.br</a>
                         </li>
                         <li>
                             <i class="fas fa-map-marker-alt"></i>
-                            <a href="https://maps.google.com" target="_blank">Rua Exemplo, 1000 – Bairro,<br>Cidade – UF, 00000-000</a>
+                            <a href="https://maps.google.com/?q=Rua+Guapirama,+163.+Barra+de+Jangada+/+Jaboatão+dos+Guararapes+-+PE" target="_blank">Rua Guapirama, 163.<br>Barra de Jangada / Jaboatão dos Guararapes - PE</a>
                         </li>
                     </ul>
-                    <h4 class="footer-col-title" style="margin-top:26px;">Redes Sociais</h4>
-                    <div class="footer-social">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                    </div>
                 </div>
 
             </div>
@@ -232,10 +235,42 @@
     </footer>
 
     <!-- WhatsApp Flutuante -->
-    <a href="https://wa.me/5500000000000" target="_blank" class="whatsapp-float" aria-label="Falar no WhatsApp">
+    <a href="https://wa.me/5581988670048?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es" target="_blank" class="whatsapp-float" aria-label="Falar no WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>
 
     <script src="script.js"></script>
+    <script>
+        function enviarParaWhatsApp(event) {
+            event.preventDefault();
+            
+            const motivo = document.getElementById('motivo').value;
+            const nome = document.getElementById('nome').value;
+            const email = document.getElementById('email').value;
+            const telefone = document.getElementById('telefone').value;
+            const area = document.getElementById('area').value;
+            const mensagem = document.getElementById('mensagem').value;
+            
+            let texto = `Olá! Tenho interesse em: *${motivo}*\n\n`;
+            texto += `*Nome:* ${nome}\n`;
+            texto += `*E-mail:* ${email}\n`;
+            texto += `*Telefone:* ${telefone}\n`;
+            if (area) {
+                texto += `*Área de Interesse:* ${area}\n`;
+            }
+            if (mensagem) {
+                texto += `*Mensagem:* ${mensagem}\n`;
+            }
+            texto += `\n_(Vou enviar meu currículo/anexo logo abaixo nesta mesma conversa.)_`;
+            
+            const numeroWhatsApp = "5581988670048";
+            const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(texto)}`;
+            
+            window.open(url, '_blank');
+        }
+    </script>
 </body>
 </html>
+
+
+

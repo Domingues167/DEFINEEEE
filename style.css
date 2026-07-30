@@ -213,7 +213,7 @@ html.light-mode .hero-section::after {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 24px;
-    height: 100px;
+    height: 120px;
     display: flex;
     align-items: center;
     gap: 36px;
@@ -221,7 +221,7 @@ html.light-mode .hero-section::after {
 
 /* Logo */
 .header-logo { display: flex; align-items: center; flex-shrink: 0; }
-.header-logo img { max-height: 75px; width: auto; }
+.header-logo img { max-height: 120px; width: auto; }
 .logo-text {
     font-size: 1.55rem;
     font-weight: 800;
@@ -656,6 +656,34 @@ html.light-mode .hero-section::after {
     line-height: 1.75;
 }
 
+/* About Stats */
+.about-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 24px 0 32px;
+}
+.stat-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 16px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+.stat-item i {
+    color: var(--orange);
+    font-size: 1.4rem;
+}
+.stat-item span {
+    color: var(--white);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
 /* ============ MARCAS ============ */
 .sobre-marcas-section {
     padding: 80px 0;
@@ -704,12 +732,29 @@ html.light-mode .hero-section::after {
 .diff-card h3 {
     color: var(--white);
 }
-.differentials-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+.differentials-lateral {
+    display: flex;
+    overflow-x: auto;
     gap: 24px;
+    padding: 20px 20px 40px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--orange) rgba(255,255,255,0.05);
 }
-.diff-card {
+.differentials-lateral::-webkit-scrollbar {
+    height: 6px;
+}
+.differentials-lateral::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+}
+.differentials-lateral::-webkit-scrollbar-thumb {
+    background: var(--orange);
+    border-radius: 4px;
+}
+.diff-lateral-card {
+    flex: 0 0 320px;
+    scroll-snap-align: start;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 20px;
@@ -720,8 +765,10 @@ html.light-mode .hero-section::after {
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
 }
-.diff-card::before {
+.diff-lateral-card::before {
     content: '';
     position: absolute;
     top: 0; left: 0; width: 100%; height: 100%;
@@ -729,15 +776,15 @@ html.light-mode .hero-section::after {
     opacity: 0;
     transition: opacity 0.4s ease;
 }
-.diff-card:hover {
+.diff-lateral-card:hover {
     transform: translateY(-10px);
     box-shadow: 0 20px 40px rgba(0,0,0,0.4);
     border-color: rgba(255,255,255,0.25);
 }
-.diff-card:hover::before {
+.diff-lateral-card:hover::before {
     opacity: 1;
 }
-.diff-icon {
+.diff-lateral-card .diff-icon {
     width: 68px; height: 68px;
     background: transparent;
     border: 2px solid rgba(255,255,255,0.15);
@@ -752,13 +799,13 @@ html.light-mode .hero-section::after {
     position: relative;
     z-index: 2;
 }
-.diff-card:hover .diff-icon { 
+.diff-lateral-card:hover .diff-icon { 
     background: var(--white); 
     color: var(--bg); 
     transform: scale(1.1) rotate(5deg);
     border-color: var(--white);
 }
-.diff-card h3 { 
+.diff-lateral-card h3 { 
     font-family: var(--font-heading); 
     font-size: 1.2rem; 
     font-weight: 800; 
@@ -769,13 +816,14 @@ html.light-mode .hero-section::after {
     position: relative;
     z-index: 2;
 }
-.diff-card p { 
+.diff-lateral-card p { 
     font-size: .92rem; 
     color: var(--text-muted); 
     line-height: 1.6;
     position: relative;
     z-index: 2;
 }
+
 
 /* ============ PROCESSO DE PRODUÇÃO ============ */
 .process-section {
@@ -786,7 +834,7 @@ html.light-mode .hero-section::after {
 }
 .process-grid {
     display: grid;
-    grid-template-columns: 1fr 320px;
+    grid-template-columns: 1fr 420px;
     gap: 80px;
     align-items: center;
 }
@@ -799,6 +847,18 @@ html.light-mode .hero-section::after {
     display: flex;
     gap: 20px;
     align-items: flex-start;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: all 0.3s ease;
+    padding-left: 10px;
+    border-left: 2px solid transparent;
+}
+.process-step:hover {
+    opacity: 0.8;
+}
+.process-step.active {
+    opacity: 1;
+    border-left-color: var(--orange);
 }
 .step-num {
     background: rgba(255,255,255,0.05);
@@ -812,17 +872,41 @@ html.light-mode .hero-section::after {
     font-weight: 700;
     font-size: 1.1rem;
     flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+.process-step.active .step-num {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: var(--bg);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
 }
 .step-info h4 {
     font-family: var(--font-heading);
     font-size: 1.25rem;
-    margin-bottom: 8px;
+    margin-bottom: 0;
     color: var(--white);
+    transition: color 0.3s ease;
+    padding-top: 12px;
 }
-.step-info p {
+.process-step.active .step-info h4 {
+    color: var(--orange);
+}
+.step-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease, margin-top 0.5s ease, opacity 0.5s ease;
+    opacity: 0;
+}
+.process-step.active .step-content {
+    max-height: 500px; /* Suficiente para o texto maior */
+    margin-top: 12px;
+    opacity: 1;
+}
+.step-content p {
     font-size: 0.95rem;
     color: var(--text-muted);
     line-height: 1.5;
+    margin: 0;
 }
 .video-carousel {
     display: flex;
@@ -875,6 +959,66 @@ html.light-mode .hero-section::after {
 .video-nav-btn:active {
     box-shadow: inset 5px 5px 10px #050505, inset -5px -5px 10px #111115;
     transform: scale(0.95);
+}
+
+/* ============ CASE HAVAIANAS ============ */
+.case-havaianas-section {
+    padding: 100px 0;
+    background: var(--bg-alt);
+    color: var(--white);
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+.case-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+.case-text-col p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+.case-img-col {
+    display: flex;
+    gap: 20px;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+}
+.case-img-1, .case-img-2 {
+    width: 48%;
+    border-radius: 16px;
+    object-fit: cover;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    transition: transform 0.4s ease;
+}
+.case-img-1 {
+    transform: translateY(-20px);
+}
+.case-img-2 {
+    transform: translateY(20px);
+}
+.case-img-col:hover .case-img-1 {
+    transform: translateY(-25px) scale(1.02);
+}
+.case-img-col:hover .case-img-2 {
+    transform: translateY(25px) scale(1.02);
+}
+
+@media (max-width: 991px) {
+    .case-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .case-img-col {
+        flex-direction: column;
+    }
+    .case-img-1, .case-img-2 {
+        width: 100%;
+        transform: translateY(0) !important;
+    }
 }
 
 /* ============ CATÁLOGOS ============ */
@@ -1059,8 +1203,8 @@ html.light-mode .hero-section::after {
     max-width: 1200px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1.4fr;
-    gap: 48px;
+    grid-template-columns: 1.8fr 1fr 1.5fr;
+    gap: 60px;
 }
 
 .footer-col-title {
@@ -1072,17 +1216,14 @@ html.light-mode .hero-section::after {
     margin-bottom: 20px;
 }
 
-.footer-logo img { max-height: 160px; margin-bottom: 22px; }
-.footer-logo-text {
-    font-family: var(--font-heading);
-    font-size: 1.7rem;
-    text-transform: uppercase;
-    letter-spacing: .06em;
-    font-weight: 800;
-    color: var(--white);
+.footer-logo img { 
+    max-height: 90px; 
+    margin-bottom: 20px; 
+    transform: translateY(-15px); /* Puxa a logo um pouco pra cima */
     display: block;
-    margin-bottom: 16px;
-    letter-spacing: -.02em;
+}
+.footer-logo-text {
+    display: none; /* Oculta o texto redundante já que a logo tem o nome */
 }
 
 .footer-brand-desc {
@@ -1188,6 +1329,13 @@ html.light-mode .hero-section::after {
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-lg);
     border: 1px solid var(--border);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
 }
 .form-group { margin-bottom: 22px; }
 .form-group label {
@@ -1204,28 +1352,44 @@ html.light-mode .hero-section::after {
 .form-group textarea {
     width: 100%;
     padding: 14px 18px;
-    border: 1px solid rgba(0,0,0,.15);
+    border: 1px solid rgba(0,0,0,0.15);
     border-radius: 8px;
     font-family: var(--font);
     font-size: .95rem;
-    color: var(--text);
+    color: var(--bg);
     background: #f9f9fb;
     transition: border-color var(--transition), box-shadow var(--transition);
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: rgba(0,0,0,0.4);
+}
+.form-group select option {
+    background: var(--white);
+    color: var(--bg);
 }
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
     outline: none;
     border-color: var(--orange);
-    box-shadow: 0 0 0 3px rgba(224,120,50,.2);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
     background: var(--white);
 }
-.form-group textarea { resize: vertical; min-height: 120px; }
+.form-group textarea { resize: vertical; min-height: 100px; }
 .file-group input[type="file"] {
     font-size: .9rem;
     padding: 10px 0;
+    color: var(--bg);
 }
 .form-submit-btn { width: 100%; font-size: 1.05rem; padding: 16px; margin-top: 10px; }
+
+@media (max-width: 767px) {
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
 
 /* ============ ANIMAÇÕES DE ENTRADA ============ */
 .anim-hidden { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
@@ -1532,6 +1696,7 @@ html.light-mode .hero-section::after {
     .footer-container { grid-template-columns: 1fr; gap: 28px; }
     .sol-card { flex: 0 0 calc(100% - 0px); }
 }
+}
 
 @media (max-width: 480px) {
     .hero-title  { font-size: 1.9rem; }
@@ -1541,4 +1706,156 @@ html.light-mode .hero-section::after {
     .catalogs-grid { grid-template-columns: 1fr; }
     .footer-bottom-inner { flex-direction: column; text-align: center; }
     .whatsapp-float { bottom: 18px; right: 18px; width: 50px; height: 50px; font-size: 1.5rem; }
+}
+
+/* ==========================================================================
+   DYNAMIC SUBPAGES (Collab & Segmentos)
+   ========================================================================== */
+
+/* Collab Dynamic Layout */
+.collab-dynamic-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 60px;
+    margin-top: 40px;
+}
+.collab-text {
+    flex: 1;
+    min-width: 300px;
+    text-align: left;
+}
+.collab-image-wrap {
+    flex: 1;
+    min-width: 300px;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    transform: perspective(1000px) rotateY(-5deg);
+    transition: transform 0.5s ease;
+}
+.collab-image-wrap:hover {
+    transform: perspective(1000px) rotateY(0deg) scale(1.02);
+}
+.collab-image-wrap img {
+    width: 100%;
+    display: block;
+    transition: transform 0.5s ease;
+}
+.collab-image-wrap:hover img {
+    transform: scale(1.05);
+}
+
+/* Segmentos Dynamic Cards */
+.segmentos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 60px;
+}
+.segmento-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 400px;
+    cursor: pointer;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    transition: all 0.4s ease;
+}
+.segmento-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.4);
+}
+.segmento-bg {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.6s ease;
+    z-index: 1;
+}
+.segmento-card:hover .segmento-bg {
+    transform: scale(1.1);
+}
+
+/* Crossfade background for Calçados */
+.crossfade-bg {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1;
+}
+.crossfade-bg .bg-layer {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    animation: crossfade 15s infinite;
+    transition: transform 0.6s ease;
+}
+.segmento-card:hover .crossfade-bg .bg-layer {
+    transform: scale(1.1);
+}
+.crossfade-bg .bg-layer:nth-child(1) { animation-delay: 0s; }
+.crossfade-bg .bg-layer:nth-child(2) { animation-delay: 5s; }
+.crossfade-bg .bg-layer:nth-child(3) { animation-delay: 10s; }
+
+@keyframes crossfade {
+    0% { opacity: 0; }
+    15% { opacity: 1; }
+    33% { opacity: 1; }
+    48% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+.segmento-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.2) 100%);
+    z-index: 2;
+    transition: background 0.4s ease;
+}
+.segmento-card:hover .segmento-overlay {
+    background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 100%);
+}
+.segmento-content {
+    position: absolute;
+    bottom: -60px;
+    left: 0;
+    width: 100%;
+    padding: 30px;
+    z-index: 3;
+    text-align: left;
+    transition: bottom 0.4s ease;
+}
+.segmento-card:hover .segmento-content {
+    bottom: 0;
+}
+.segmento-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+.segmento-desc {
+    color: rgba(255,255,255,0.9);
+    font-size: 1rem;
+    line-height: 1.5;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+    transition-delay: 0.1s;
+}
+.segmento-card:hover .segmento-desc {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 992px) {
+    .segmentos-grid { grid-template-columns: 1fr; }
+    .collab-dynamic-wrap { flex-direction: column; }
+    .collab-image-wrap { transform: none; }
+    .collab-image-wrap:hover { transform: scale(1.02); }
 }

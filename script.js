@@ -275,4 +275,17 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    // ---- PROCESS STEPS ACCORDION LOGIC ----
+    const processSteps = document.querySelectorAll('.process-step');
+    processSteps.forEach(step => {
+        step.addEventListener('click', () => {
+            // Remove active class from all
+            processSteps.forEach(otherStep => {
+                otherStep.classList.remove('active');
+            });
+            // Add active class to clicked step
+            step.classList.add('active');
+        });
+    });
+
 });
