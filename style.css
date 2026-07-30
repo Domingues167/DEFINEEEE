@@ -1696,8 +1696,6 @@ html.light-mode .hero-section::after {
     .footer-container { grid-template-columns: 1fr; gap: 28px; }
     .sol-card { flex: 0 0 calc(100% - 0px); }
 }
-}
-
 @media (max-width: 480px) {
     .hero-title  { font-size: 1.9rem; }
     .hero-buttons { flex-direction: column; }
@@ -1706,6 +1704,11 @@ html.light-mode .hero-section::after {
     .catalogs-grid { grid-template-columns: 1fr; }
     .footer-bottom-inner { flex-direction: column; text-align: center; }
     .whatsapp-float { bottom: 18px; right: 18px; width: 50px; height: 50px; font-size: 1.5rem; }
+    
+    /* Mobile optimization for new sections */
+    .sobre-essencia-section { padding: 60px 0 !important; }
+    .segmento-card { height: 320px; }
+    .collab-dynamic-wrap { gap: 30px; }
 }
 
 /* ==========================================================================
