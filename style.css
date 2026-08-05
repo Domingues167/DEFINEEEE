@@ -213,7 +213,7 @@ html.light-mode .hero-section::after {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 24px;
-    height: 120px;
+    height: 160px;
     display: flex;
     align-items: center;
     gap: 36px;
@@ -221,7 +221,7 @@ html.light-mode .hero-section::after {
 
 /* Logo */
 .header-logo { display: flex; align-items: center; flex-shrink: 0; }
-.header-logo img { max-height: 120px; width: auto; }
+.header-logo img { max-height: 160px; width: auto; }
 .logo-text {
     font-size: 1.55rem;
     font-weight: 800;
@@ -569,18 +569,7 @@ html.light-mode .hero-section::after {
 
 /* Etiqueta de categoria — igual ao site de referência */
 .sol-card-tag {
-    position: absolute;
-    bottom: 16px; left: 16px;
-    background: rgba(0,0,0,.7);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    color: rgba(255,255,255,.95);
-    font-size: .65rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: .15em;
-    padding: 6px 14px;
-    border-radius: 20px;
+    display: none;
 }
 
 .sol-card-body {
@@ -1013,10 +1002,11 @@ html.light-mode .hero-section::after {
         gap: 40px;
     }
     .case-img-col {
-        flex-direction: column;
+        flex-direction: row;
+        gap: 15px;
     }
     .case-img-1, .case-img-2 {
-        width: 100%;
+        width: 48%;
         transform: translateY(0) !important;
     }
 }
@@ -1030,7 +1020,7 @@ html.light-mode .hero-section::after {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 26px;
-    max-width: 900px;
+    max-width: 1100px;
     margin: 0 auto;
 }
 .catalog-card {
@@ -1086,8 +1076,24 @@ html.light-mode .hero-section::after {
 .bg-acessorios {
     background-image: url('assets/bg-acessorios.jpg');
 }
+.bg-havaianas {
+    background-image: url('assets/havaianas.jpg');
+    background-position: center;
+    background-size: cover;
+}
+.bg-raizes {
+    background-image: url('assets/raizes define.png');
+    background-position: center;
+    background-size: cover;
+}
 .light-mode .bg-acessorios {
     background-image: url('assets/bg-acessorios-light.jpg');
+}
+.light-mode .bg-havaianas {
+    background-image: url('assets/havaianas.jpg');
+}
+.light-mode .bg-raizes {
+    background-image: url('assets/raizes define.png');
 }
 .catalog-card-bg .catalog-overlay {
     position: absolute;
@@ -1217,7 +1223,7 @@ html.light-mode .hero-section::after {
 }
 
 .footer-logo img { 
-    max-height: 90px; 
+    max-height: 130px; 
     margin-bottom: 20px; 
     transform: translateY(-15px); /* Puxa a logo um pouco pra cima */
     display: block;
@@ -1566,21 +1572,30 @@ html.light-mode .hero-section::after {
     gap: 30px;
     text-align: center;
 }
+.stats-grid .stat-item {
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px 16px;
+}
+.stats-grid .stat-icon {
+    font-size: 2rem;
+    color: var(--orange);
+    margin-bottom: 8px;
+}
 .stat-number {
     display: block;
     font-family: var(--font-heading);
-    font-size: 3rem;
+    font-size: 2rem;
     font-weight: 800;
     color: var(--white);
     line-height: 1;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
+    white-space: nowrap;
 }
 .stat-label {
     display: block;
     color: var(--text-muted);
-    font-size: 0.95rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-size: 0.85rem;
 }
 
 .sobre-tecnologia-section { padding: 100px 0; }
@@ -1728,6 +1743,47 @@ html.light-mode .hero-section::after {
     min-width: 300px;
     text-align: left;
 }
+
+/* Collab Gallery Styles */
+.collab-gallery-container {
+    width: 100%;
+    margin-top: 50px;
+}
+.collab-gallery-grid {
+    column-count: 3;
+    column-gap: 20px;
+}
+.collab-gallery-item {
+    break-inside: avoid;
+    margin-bottom: 20px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    background: rgba(255,255,255,0.02);
+    transition: transform 0.4s ease;
+}
+.collab-gallery-item:hover {
+    transform: translateY(-8px);
+}
+.collab-gallery-item img,
+.collab-gallery-item video {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+@media (max-width: 900px) {
+    .collab-gallery-grid {
+        column-count: 2;
+    }
+}
+@media (max-width: 600px) {
+    .collab-gallery-grid {
+        column-count: 1;
+    }
+}
+
 .collab-image-wrap {
     flex: 1;
     min-width: 300px;
@@ -1829,14 +1885,14 @@ html.light-mode .hero-section::after {
     width: 100%;
     padding: 30px;
     z-index: 3;
-    text-align: left;
+    text-align: center;
     transition: bottom 0.4s ease;
 }
 .segmento-card:hover .segmento-content {
     bottom: 0;
 }
 .segmento-title {
-    font-size: 1.8rem;
+    font-size: 1.4rem;
     font-weight: 800;
     color: var(--white);
     margin-bottom: 10px;

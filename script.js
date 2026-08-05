@@ -179,6 +179,18 @@ document.addEventListener('DOMContentLoaded', function () {
             btn.addEventListener('click', (e) => {
                 e.preventDefault();
                 currentCatalog = btn.getAttribute('data-catalog') || 'geral';
+
+                if (localStorage.getItem('formPreenchido') === 'true') {
+                    const fileUrl = `assets/catalogo-${currentCatalog}.pdf`;
+                    const a = document.createElement('a');
+                    a.href = fileUrl;
+                    a.download = `Catalogo_Define_${currentCatalog}.pdf`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    return;
+                }
+
                 modal.classList.add('active');
                 form.style.display = 'block';
                 successDiv.style.display = 'none';
@@ -199,6 +211,9 @@ document.addEventListener('DOMContentLoaded', function () {
             // Aqui você capturaria os dados: nome, cargo, empresa, email, insta
             // e os enviaria para uma API, Banco de Dados, ou e-mail.
             
+            // Marca como preenchido
+            localStorage.setItem('formPreenchido', 'true');
+
             // Simula o sucesso e exibe a mensagem de liberação
             form.style.display = 'none';
             successDiv.style.display = 'block';

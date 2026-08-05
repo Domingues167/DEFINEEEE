@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -44,7 +44,7 @@
                 <ul class="nav-list">
                     <li><a href="sobre.html" class="nav-link">Sobre Nós</a></li>
                     <li><a href="segmentos.html" class="nav-link">Canais de Atuação</a></li>
-                    <li><a href="collab.html" class="nav-link">Collab</a></li>
+                    <li><a href="collab.html" class="nav-link">Collabs</a></li>
                     <li><a href="index.html#solucoes" class="nav-link">Soluções</a></li>
                     <li><a href="index.html#catalogos" class="nav-link">Catálogos</a></li>
                     <li><a href="trabalhe-conosco.html" class="nav-link">Trabalhe Conosco</a></li>
@@ -66,7 +66,7 @@
                     <ul class="mobile-nav-list">
                         <li><a href="sobre.html" class="mobile-nav-link">Sobre Nós</a></li>
                         <li><a href="segmentos.html" class="mobile-nav-link">Canais de Atuação</a></li>
-                        <li><a href="collab.html" class="mobile-nav-link">Collab</a></li>
+                        <li><a href="collab.html" class="mobile-nav-link">Collabs</a></li>
                         <li><a href="index.html#solucoes" class="mobile-nav-link">Soluções</a></li>
                         <li><a href="index.html#catalogos" class="mobile-nav-link">Catálogos</a></li>
                         <li><a href="trabalhe-conosco.html" class="mobile-nav-link">Trabalhe Conosco</a></li>
@@ -92,7 +92,7 @@
     <section class="sobre-essencia-section" style="padding: 100px 0;">
         <div class="section-wrap" style="max-width: 1200px; margin: 0 auto;">
             <div style="text-align: center; margin-bottom: 50px;">
-                <span class="section-eyebrow">Collab</span>
+                <span class="section-eyebrow">Collabs</span>
                 <h1 class="section-title">Nossa conexão com a <span>Moda Brasileira</span></h1>
             </div>
 
@@ -101,12 +101,15 @@
                     <p style="margin-bottom: 20px; font-size: 1.1rem; line-height: 1.6;">Na Define, temos o privilégio de transformar ideias em detalhes que valorizam coleções e fortalecem identidades. Ao longo da nossa trajetória, participamos de collabs e projetos especiais ao lado de estilistas e marcas da moda autoral brasileira, contribuindo para que cada criação ganhe ainda mais personalidade, autenticidade e acabamento.</p>
                     <p style="margin-bottom: 20px; font-size: 1.1rem; line-height: 1.6;">Temos muito orgulho de fazer parte da construção da moda brasileira, colaborando com profissionais que enxergam o design como uma forma de expressão. Nossas soluções em etiquetas, aplicações e detalhes emborrachados são desenvolvidas para agregar valor às peças, respeitando o conceito criativo de cada coleção e traduzindo a essência de cada marca.</p>
                     <p style="margin-bottom: 40px; font-size: 1.1rem; line-height: 1.6;">Mais do que fabricar produtos, acreditamos em criar conexões entre design, inovação e moda. É essa parceria que nos inspira a levar o emborrachado para o universo fashion, participando de coleções que contam histórias, despertam emoções e reforçam a identidade da moda feita no Brasil.</p>
-                    <h3 style="font-weight: 800; color: var(--orange); font-size: 1.4rem; border-left: 4px solid var(--orange); padding-left: 15px;">Define. Orgulho em fazer parte da criatividade que veste o Brasil.</h3>
+                    <div style="text-align: center;">
+                        <h3 style="display: inline-block; font-weight: 800; color: var(--orange); font-size: 1.4rem; border-left: 4px solid var(--orange); padding-left: 15px; text-align: left;">Define. Orgulho em fazer parte da criatividade que veste o Brasil.</h3>
+                    </div>
                 </div>
-                
-                <div class="collab-image-wrap">
-                    <img src="assets/collab_hero.png" alt="Collab Define Emborrachados e Moda Brasileira">
-                </div>
+            </div>
+
+            <!-- Dynamic Gallery -->
+            <div class="collab-gallery-container">
+                <div class="collab-gallery-grid" id="collabGallery"></div>
             </div>
         </div>
     </section>
@@ -147,7 +150,7 @@
                     <ul class="footer-links">
                         <li><a href="sobre.html">Quem Somos</a></li>
                         <li><a href="segmentos.html">Canais de Atuação</a></li>
-                        <li><a href="collab.html">Collab</a></li>
+                        <li><a href="collab.html">Collabs</a></li>
                         <li><a href="index.html#solucoes">Soluções</a></li>
                         <li><a href="index.html#catalogos">Catálogos</a></li>
                         <li><a href="trabalhe-conosco.html">Trabalhe Conosco</a></li>
@@ -188,6 +191,54 @@
         <i class="fab fa-whatsapp"></i>
     </a>
 
+    <!-- Script to populate Collab Gallery dynamically -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const galleryGrid = document.getElementById('collabGallery');
+            if (!galleryGrid) return;
+            
+            // List of images and videos from assets/Feiras
+            const mediaItems = [
+                { type: 'video', src: 'assets/Feiras/Book Raízes 2022 - Caruaru.mp4' },
+                { type: 'image', src: 'assets/Feiras/Cópia de DEFINE Final (26).jpg' },
+                { type: 'image', src: 'assets/Feiras/Cópia de DEFINE Final (61).jpg' },
+                { type: 'image', src: 'assets/Feiras/Cópia de DEFINE Final (7).jpg' },
+                { type: 'image', src: 'assets/Feiras/Cópia de IMG_9487.jpg' },
+                { type: 'image', src: 'assets/Feiras/Cópia de IMG_9714.jpg' },
+                { type: 'image', src: 'assets/Feiras/Cópia de IMG_9818.jpg' },
+                { type: 'image', src: 'assets/Feiras/Cópia de IMG_9864.jpg' },
+                { type: 'image', src: 'assets/Feiras/Cópia de WhatsApp Image 2026-04-27 at 10.41.27.jpeg' },
+                { type: 'video', src: 'assets/Feiras/Cópia de WhatsApp Video 2026-04-27 at 10.39.19.mp4' },
+                { type: 'video', src: 'assets/Feiras/Cópia de WhatsApp Video 2026-04-27 at 10.41.26 (5).mp4' }
+            ];
+
+            // Shuffle the array to make it feel fresh every time (optional)
+            // mediaItems.sort(() => Math.random() - 0.5);
+
+            mediaItems.forEach(item => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'collab-gallery-item';
+
+                if (item.type === 'image') {
+                    const img = document.createElement('img');
+                    img.src = item.src;
+                    img.alt = 'Collab Feira Define';
+                    img.loading = 'lazy'; // better performance
+                    wrapper.appendChild(img);
+                } else if (item.type === 'video') {
+                    const video = document.createElement('video');
+                    video.src = item.src;
+                    video.autoplay = true;
+                    video.loop = true;
+                    video.muted = true;
+                    video.playsInline = true; // helps autoplay on mobile
+                    wrapper.appendChild(video);
+                }
+
+                galleryGrid.appendChild(wrapper);
+            });
+        });
+    </script>
     <script src="script.js"></script>
 </body>
 </html>
