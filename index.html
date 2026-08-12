@@ -41,7 +41,7 @@
 
             <!-- Logo -->
             <a href="index.html" class="header-logo">
-                <img src="assets/logo.png" alt="Define Emborrachados">
+                <img src="assets/logo novaa.png" alt="Define Emborrachados">
                 <span class="logo-text" style="display:none">Define</span>
             </a>
 
@@ -102,9 +102,14 @@
 
     <!-- ===== HERO — fundo navy escuro ===== -->
     <section class="hero-section" id="home">
-        <video autoplay loop muted playsinline class="hero-bg-video">
+        <video autoplay muted playsinline class="hero-bg-video" id="hero-video">
             <source src="assets/Heringimagem.mp4" type="video/mp4">
         </video>
+        
+        <!-- Seta para próximo vídeo -->
+        <button id="hero-next-btn" class="hero-next-btn" aria-label="Próximo Vídeo">
+            <i class="fas fa-chevron-right"></i>
+        </button>
         <div class="hero-inner" style="max-width: 1200px; flex-direction: row; gap: 40px; justify-content: space-between; align-items: center; padding: 0 20px;">
             <div style="flex: 1; display: flex; justify-content: center; align-items: center;">
                 <img src="assets/newwww.png" alt="Aqui suas ideias ganham formas" style="max-width: 100%; height: auto;">
@@ -314,18 +319,32 @@
                     clientes.</p>
 
                 <div class="about-stats">
-                    <div class="stat-item"><i class="fas fa-users"></i> <span>+180</span> Definers</div>
-                    <div class="stat-item"><i class="fas fa-box-open"></i> <span>+100 milhões</span> de peças faturadas
-                        em 2025</div>
-                    <div class="stat-item"><i class="fas fa-industry"></i> <span>+3.000 m²</span> de parque fabril</div>
-                    <div class="stat-item"><i class="fas fa-globe-americas"></i> <span>+148</span> países com presença
-                        das nossas criações</div>
+                    <div class="stat-item">
+                        <i class="fas fa-users" style="flex-shrink: 0;"></i>
+                        <div style="line-height: 1.4;"><span>+180</span> Definers</div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-box-open" style="flex-shrink: 0;"></i>
+                        <div style="line-height: 1.4;"><span>+100 milhões</span> de peças faturadas em 2025</div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-industry" style="flex-shrink: 0;"></i>
+                        <div style="line-height: 1.4;"><span>+3.000 m²</span> de parque fabril</div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-globe-americas" style="flex-shrink: 0;"></i>
+                        <div style="line-height: 1.4;"><span>+148</span> países com presença das nossas criações</div>
+                    </div>
                 </div>
 
-                <a href="https://wa.me/5581988670048?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es" target="_blank" class="btn-orange"
-                    style="margin-top:28px; display:inline-flex;">
-                    Pedir orçamento pelo WhatsApp
-                </a>
+                <div style="display: flex; gap: 15px; margin-top: 28px; flex-wrap: wrap;">
+                    <a href="https://wa.me/5581988670048?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es" target="_blank" class="btn-orange" style="display:inline-flex;">
+                        Pedir orçamento pelo WhatsApp
+                    </a>
+                    <a href="assets/Cartela%20de%20Cores%20Define%20Virtual%20(5).pdf" target="_blank" class="btn-outline-white" style="display:inline-flex;" download>
+                        Baixar Cartela de Cores
+                    </a>
+                </div>
             </div>
 
         </div>
@@ -535,7 +554,7 @@
                 </div>
                 <div class="case-img-col">
                     <img src="assets/imagem 02.jpeg" alt="Case Havaianas Rapaz" class="case-img-1">
-                    <img src="assets/havaianas ofc.jpeg" alt="Havaianas Oficial" class="case-img-2">
+                    <img src="assets/GIF%20HAVAIANAS.gif" alt="Havaianas GIF" class="case-img-2">
                 </div>
             </div>
         </div>
@@ -579,24 +598,63 @@
                     <div class="catalog-overlay"></div>
                     <div class="catalog-content">
                         <div class="catalog-icon"><i class="fas fa-shoe-prints"></i></div>
-                        <h4>Havaianas</h4>
-                        <p>Apresentação exclusiva Havaianas, focada em feiras, exibindo nossas etiquetas no chinelo mais amado do Brasil.</p>
+                        <h4>Calçados / EPIs</h4>
+                        <p>Apresentação exclusiva de etiquetas emborrachadas desenvolvidas para o setor de calçados e equipamentos de proteção individual (EPIs), unindo durabilidade e conforto.</p>
                         <a href="#" class="btn-catalog btn-catalog-light" data-catalog="havaianas"><i class="fas fa-download"></i> Ver catálogo</a>
                     </div>
                 </div>
 
-                <div class="catalog-card catalog-card-bg bg-raizes">
-                    <div class="catalog-overlay"></div>
-                    <div class="catalog-content">
-                        <div class="catalog-icon"><i class="fas fa-leaf"></i></div>
-                        <h4>Raízes</h4>
-                        <p>Nosso material focado em coleções exclusivas e coleções cápsulas com conceito forte em identidade nacional.</p>
-                        <a href="#" class="btn-catalog btn-catalog-light" data-catalog="raizes"><i class="fas fa-download"></i> Ver catálogo</a>
+            </div>
+        </div>
+    </section>
+    <!-- ===== DEPOIMENTOS ===== -->
+    <section class="testimonials-section">
+        <div class="section-wrap">
+            <div class="section-header">
+                <span class="section-eyebrow">Depoimentos</span>
+                <h2 class="section-title">O que dizem <span>nossos parceiros</span></h2>
+                <p class="section-subtitle-text">Marcas que confiam na qualidade e no impacto das nossas etiquetas emborrachadas.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+                    <p class="testimonial-text">"As etiquetas da Define transformaram completamente a percepção de valor dos nossos produtos. A qualidade do emborrachado e a precisão dos detalhes são impecáveis. Uma parceria de sucesso!"</p>
+                    <div class="testimonial-author">
+                        <i class="fas fa-user-circle author-icon"></i>
+                        <div class="author-info">
+                            <h4>Carlos Mendes</h4>
+                            <span>Diretor de Produto, Marca de Moda</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+                    <p class="testimonial-text">"Trabalhar com a Define é ter a garantia de entrega rápida e material duradouro. Nossas coleções de calçados exigem resistência e os produtos atendem exatamente a essa demanda."</p>
+                    <div class="testimonial-author">
+                        <i class="fas fa-user-circle author-icon"></i>
+                        <div class="author-info">
+                            <h4>Mariana Silva</h4>
+                            <span>Gerente de Compras, Calçados BR</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+                    <p class="testimonial-text">"A riqueza de detalhes e as texturas desenvolvidas pela equipe superaram nossas expectativas. Encontramos não apenas fornecedores, mas verdadeiros parceiros criativos para a nossa marca."</p>
+                    <div class="testimonial-author">
+                        <i class="fas fa-user-circle author-icon"></i>
+                        <div class="author-info">
+                            <h4>Felipe Torres</h4>
+                            <span>Designer Chefe, Streetwear Inc</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
     <!-- ===== CTA BANNER ===== -->
     <section class="cta-banner-section">
         <div class="section-wrap">
@@ -619,7 +677,7 @@
                 <!-- Col 1 -->
                 <div class="footer-col">
                     <a href="index.html" class="footer-logo">
-                        <img src="assets/logo.png" alt="Define" onerror="this.style.display='none'">
+                        <img src="assets/logo novaa.png" alt="Define" onerror="this.style.display='none'">
                     </a>
                     <span class="footer-logo-text">Define Emborrachados</span>
                     <p class="footer-brand-desc">Especialistas em etiquetas emborrachadas personalizadas para marcas de

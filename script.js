@@ -219,15 +219,22 @@ document.addEventListener('DOMContentLoaded', function () {
             successDiv.style.display = 'block';
             
             // Define o link do arquivo para download
-            // Se for "moda", tentará baixar o PDF que o usuário providenciou (catalogo-moda.pdf)
-            const fileUrl = `assets/catalogo-${currentCatalog}.pdf`;
+            // Se for "moda", tentará baixar o arquivo específico
+            let fileUrl = `assets/catalogo-${currentCatalog}.pdf`;
+            let downloadName = `Catalogo_Define_${currentCatalog}.pdf`;
+
+            if (currentCatalog === 'moda') {
+                fileUrl = 'assets/Book PUNA Define.mp4';
+                downloadName = 'Book PUNA Define.mp4';
+            }
+
             manualLink.setAttribute('href', fileUrl);
             
             // Força o download automaticamente após 1.5 segundo
             setTimeout(() => {
                 const a = document.createElement('a');
                 a.href = fileUrl;
-                a.download = `Catalogo_Define_${currentCatalog}.pdf`;
+                a.download = downloadName;
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
@@ -302,5 +309,32 @@ document.addEventListener('DOMContentLoaded', function () {
             step.classList.add('active');
         });
     });
+
+    // ---- HERO VIDEO PLAYLIST ----
+    const heroVideo = document.querySelector('.hero-bg-video');
+    if (heroVideo) {
+        // Remove loop so the 'ended' event can fire
+        heroVideo.removeAttribute('loop');
+        
+        const heroVideos = [
+            'assets/Heringimagem.mp4',
+            'assets/C7114.MP4',
+            'assets/FLor nami_1 (1).MP4'
+        ];
+        let currentHeroVideoIdx = 0;
+        
+        function playNextHeroVideo() {
+            currentHeroVideoIdx = (currentHeroVideoIdx + 1) % heroVideos.length;
+            heroVideo.src = heroVideos[currentHeroVideoIdx];
+            heroVideo.play();
+        }
+        
+        heroVideo.addEventListener('ended', playNextHeroVideo);
+        
+        const heroNextBtn = document.getElementById('hero-next-btn');
+        if (heroNextBtn) {
+            heroNextBtn.addEventListener('click', playNextHeroVideo);
+        }
+    }
 
 });

@@ -443,6 +443,41 @@ html.light-mode .hero-section::after {
     z-index: 2;
 }
 
+.hero-next-btn {
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 2rem;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s, transform 0.3s;
+    backdrop-filter: blur(4px);
+}
+
+.hero-next-btn:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: translateY(-50%) scale(1.1);
+}
+
+@media (max-width: 768px) {
+    .hero-next-btn {
+        right: 15px;
+        width: 45px;
+        height: 45px;
+        font-size: 1.5rem;
+    }
+}
+
 .hero-text {
     display: flex;
     flex-direction: column;
@@ -452,13 +487,12 @@ html.light-mode .hero-section::after {
 
 .hero-title {
     font-family: var(--font-heading);
-    font-size: 3.8rem;
-    font-weight: 900;
+    font-size: 2.6rem;
+    font-weight: 800;
     color: var(--white);
-    line-height: 1.08;
+    line-height: 1.2;
     margin-bottom: 22px;
-    letter-spacing: -.02em;
-    text-transform: uppercase;
+    letter-spacing: -.01em;
 }
 .hero-title .accent { color: var(--orange); }
 
@@ -953,9 +987,23 @@ html.light-mode .hero-section::after {
 /* ============ CASE HAVAIANAS ============ */
 .case-havaianas-section {
     padding: 100px 0;
-    background: var(--bg-alt);
+    background: #000000;
     color: var(--white);
     border-top: 1px solid rgba(255,255,255,0.05);
+    position: relative;
+    overflow: hidden;
+}
+.case-havaianas-section::before {
+    content: '';
+    position: absolute;
+    inset: -20px;
+    background: url('assets/havaianas ofc.jpeg') center/cover no-repeat;
+    filter: blur(12px) brightness(0.3);
+    z-index: 0;
+}
+.case-havaianas-section .section-wrap {
+    position: relative;
+    z-index: 1;
 }
 .case-grid {
     display: grid;
@@ -1018,7 +1066,7 @@ html.light-mode .hero-section::after {
 }
 .catalogs-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 26px;
     max-width: 1100px;
     margin: 0 auto;
@@ -1080,6 +1128,23 @@ html.light-mode .hero-section::after {
     background-image: url('assets/havaianas.jpg');
     background-position: center;
     background-size: cover;
+}
+
+/* Collab Category Card Modifier */
+.collab-category-card {
+    aspect-ratio: 1 / 1;
+    justify-content: center;
+    cursor: pointer;
+}
+.collab-category-card .catalog-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+.collab-category-card h4 {
+    margin: 0;
 }
 .bg-raizes {
     background-image: url('assets/raizes define.png');
@@ -1153,10 +1218,12 @@ html.light-mode .hero-section::after {
     margin-bottom: 15px;
 }
 .cta-banner-title {
-    font-size: 3.5rem;
-    font-weight: 300;
+    font-family: var(--font-heading);
+    font-size: 2.6rem;
+    font-weight: 800;
     margin-bottom: 20px;
-    line-height: 1.1;
+    line-height: 1.2;
+    letter-spacing: -.01em;
 }
 .cta-banner-desc {
     font-size: 1.1rem;
@@ -1516,9 +1583,12 @@ html.light-mode .hero-section::after {
 }
 .page-hero-title {
     font-family: var(--font-heading);
-    font-size: 3.5rem;
+    font-size: 2.6rem;
+    font-weight: 800;
     color: var(--white);
     margin-bottom: 24px;
+    line-height: 1.2;
+    letter-spacing: -.01em;
 }
 .page-hero-title span { color: var(--text-muted); }
 .page-hero-desc {
@@ -1666,6 +1736,60 @@ html.light-mode .hero-section::after {
     color: var(--white);
     transform: translateY(-5px);
 }
+/* ============ DEPOIMENTOS ============ */
+.testimonials-section {
+    padding: 90px 0;
+    background: var(--bg);
+}
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1100px;
+    margin: 40px auto 0;
+}
+.testimonial-card {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.testimonial-quote {
+    font-size: 2rem;
+    color: var(--white);
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+.testimonial-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+    font-style: italic;
+}
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.author-icon {
+    font-size: 3rem;
+    color: var(--white);
+    opacity: 0.8;
+}
+.author-info h4 {
+    color: var(--white);
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+.author-info span {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
 
 /* ============ RESPONSIVE ============ */
 @media (max-width: 1100px) {
@@ -1677,23 +1801,24 @@ html.light-mode .hero-section::after {
 @media (max-width: 900px) {
     .hero-inner  { grid-template-columns: 1fr; gap: 40px; }
     .hero-image  { display: none; }
-    .hero-title  { font-size: 2.4rem; }
+    .hero-title  { font-size: 2rem; }
     .about-grid  { grid-template-columns: 1fr; gap: 56px; }
     .about-text-col { padding-left: 0; }
     .about-text-col .section-title { font-size: 2rem; }
     .process-grid { grid-template-columns: 1fr; gap: 40px; }
     .catalogs-grid { grid-template-columns: 1fr 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; gap: 40px; }
     .careers-container { grid-template-columns: 1fr; gap: 40px; }
     .careers-text .section-title { font-size: 2.2rem; }
     .cta-banner-inner { padding: 50px 30px; }
-    .cta-banner-title { font-size: 2.5rem; }
+    .cta-banner-title { font-size: 2rem; }
     .cta-banner-badge { width: 90px; height: 90px; padding: 15px; bottom: -20px; right: -10px; }
     .sobre-essencia-grid, .sobre-tecnologia-grid { grid-template-columns: 1fr; gap: 50px; }
     .sobre-tecnologia-text-col { order: -1; } /* Keep text above image on mobile */
     .tech-img-float { right: 10px; bottom: -20px; }
     .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
     .marcas-grid { grid-template-columns: repeat(2, 1fr); }
-    .page-hero-title { font-size: 2.8rem; }
+    .page-hero-title { font-size: 2rem; }
     
     /* Fix para imagens da tecnologia no mobile */
     .tecnologia-img-group { aspect-ratio: auto; display: flex; flex-direction: column; gap: 20px; }
@@ -1706,13 +1831,22 @@ html.light-mode .hero-section::after {
     .header-search  { display: none; }
     .burger-btn     { display: block; }
     .top-bar-item:nth-child(n+3) { display: none; }
-    .section-title  { font-size: 1.8rem; }
-    .differentials-grid { grid-template-columns: 1fr 1fr; }
+    .section-title  { font-size: 1.8rem !important; }
+    .differentials-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
     .footer-container { grid-template-columns: 1fr; gap: 28px; }
     .sol-card { flex: 0 0 calc(100% - 0px); }
+    
+    /* General Section Paddings for Mobile */
+    .page-hero { padding: 80px 24px 60px; }
+    .sobre-essencia-section, .sobre-tecnologia-section, .sobre-marcas-section, .careers-section { padding: 60px 24px !important; }
+    .about-section, .process-section, .solutions-section, .catalogs-section, .cta-banner { padding: 60px 24px !important; }
+    
+    .careers-form-wrap { padding: 24px; }
+    .sobre-essencia-img-wrap, .tech-img-main { border-radius: 12px; }
+    .essencia-overlay-box { padding: 20px; }
 }
 @media (max-width: 480px) {
-    .hero-title  { font-size: 1.9rem; }
+    .hero-title  { font-size: 1.6rem; }
     .hero-buttons { flex-direction: column; }
     .hero-buttons > * { width: 100%; justify-content: center; }
     .differentials-grid { grid-template-columns: 1fr; }
@@ -1721,9 +1855,15 @@ html.light-mode .hero-section::after {
     .whatsapp-float { bottom: 18px; right: 18px; width: 50px; height: 50px; font-size: 1.5rem; }
     
     /* Mobile optimization for new sections */
-    .sobre-essencia-section { padding: 60px 0 !important; }
+    .sobre-essencia-section, .sobre-tecnologia-section, .sobre-marcas-section, .careers-section { padding: 40px 24px !important; }
+    .about-section, .process-section, .solutions-section, .catalogs-section, .cta-banner { padding: 40px 24px !important; }
     .segmento-card { height: 320px; }
     .collab-dynamic-wrap { gap: 30px; }
+    .careers-form-wrap { padding: 20px 16px; }
+    
+    .section-title { font-size: 1.6rem !important; }
+    .page-hero-title { font-size: 1.6rem !important; }
+    .cta-banner-title { font-size: 1.6rem !important; }
 }
 
 /* ==========================================================================
@@ -1877,6 +2017,70 @@ html.light-mode .hero-section::after {
 }
 .segmento-card:hover .segmento-overlay {
     background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 100%);
+}
+
+/* Crossfade background for 4 images (Sherida) */
+.crossfade-bg-4 {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1;
+}
+.crossfade-bg-4 .bg-layer {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    animation: crossfade4 20s infinite;
+    transition: transform 0.6s ease;
+}
+.collab-category-card:hover .crossfade-bg-4 .bg-layer {
+    transform: scale(1.1);
+}
+.crossfade-bg-4 .bg-layer:nth-child(1) { animation-delay: 0s; }
+.crossfade-bg-4 .bg-layer:nth-child(2) { animation-delay: 5s; }
+.crossfade-bg-4 .bg-layer:nth-child(3) { animation-delay: 10s; }
+.crossfade-bg-4 .bg-layer:nth-child(4) { animation-delay: 15s; }
+
+@keyframes crossfade4 {
+    0% { opacity: 0; }
+    10% { opacity: 1; }
+    25% { opacity: 1; }
+    35% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+/* Crossfade background for 6 images (Moda) */
+.crossfade-bg-6 {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1;
+}
+.crossfade-bg-6 .bg-layer {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    animation: crossfade6 30s infinite;
+    transition: transform 0.6s ease;
+}
+.collab-category-card:hover .crossfade-bg-6 .bg-layer {
+    transform: scale(1.1);
+}
+.crossfade-bg-6 .bg-layer:nth-child(1) { animation-delay: 0s; }
+.crossfade-bg-6 .bg-layer:nth-child(2) { animation-delay: 5s; }
+.crossfade-bg-6 .bg-layer:nth-child(3) { animation-delay: 10s; }
+.crossfade-bg-6 .bg-layer:nth-child(4) { animation-delay: 15s; }
+.crossfade-bg-6 .bg-layer:nth-child(5) { animation-delay: 20s; }
+.crossfade-bg-6 .bg-layer:nth-child(6) { animation-delay: 25s; }
+
+@keyframes crossfade6 {
+    0% { opacity: 0; }
+    6% { opacity: 1; }
+    14% { opacity: 1; }
+    20% { opacity: 0; }
+    100% { opacity: 0; }
 }
 .segmento-content {
     position: absolute;
